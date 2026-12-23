@@ -51,6 +51,8 @@ input[type=text]{font:18px "Noto Sans KR",sans-serif;height:48px;border:2px soli
 p{margin:0}
 /* 낮은 화면에서도 스크롤 없이 들어가게 줄인다 */
 @media(max-height:600px){#home{gap:10px}#poster .m{width:min(17vw,9dvh)}}
+/* 아이폰 홈 화면 앱은 100%·dvh가 상태 표시줄만큼 짧아 아래가 비므로 vh로 채운다 */
+@media(display-mode:standalone){html,body,main,#scene{height:100vh}}
 /* lobby */
 .card .alt{background:#f3dca6}
 #code{font-size:58px;line-height:1;text-align:center;color:var(--red)}
