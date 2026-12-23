@@ -14,18 +14,18 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap">
 <style>
-:root{color-scheme:light;--ink:#3b2115;--paper:#fff8e6;--red:#c93a1e;--wood:#9a5a2c;--wood2:#7a4320;--sun:#ffd34d;
---c:min(calc((100vw - 20px)/8),calc((100dvh - 330px - env(safe-area-inset-top) - env(safe-area-inset-bottom))/8),66px)}
+:root{color-scheme:light;--lift:min(36px,env(safe-area-inset-top));--ink:#3b2115;--paper:#fff8e6;--red:#c93a1e;--wood:#9a5a2c;--wood2:#7a4320;--sun:#ffd34d;
+--c:min(calc((100vw - 20px)/8),calc((100dvh - 330px - var(--lift) - env(safe-area-inset-top) - env(safe-area-inset-bottom))/8),66px)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html,body{height:100%}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 body{margin:0;background:#7fd0e6;color:var(--ink);font:16px/1.5 "Noto Sans KR","Apple SD Gothic Neo",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 #scene{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
 h1,h2,h3,button,.num{font-family:Jua,"Apple SD Gothic Neo",sans-serif;font-weight:400}
 button{font-size:17px;color:inherit;border:0;cursor:pointer;touch-action:manipulation;min-height:44px}
 button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #14506b;outline-offset:2px}
 button:disabled{cursor:default}
-main{min-height:100dvh;padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));max-width:620px;margin:auto;display:flex;flex-direction:column}
+main{height:100dvh;overflow-y:auto;overscroll-behavior:none;padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));max-width:620px;margin:auto;display:flex;flex-direction:column}
 .big{background:var(--red);color:#fff;border-radius:16px;padding:12px 18px;font-size:21px;box-shadow:0 5px 0 #8d2410;width:100%}
 .big:active{transform:translateY(3px);box-shadow:0 2px 0 #8d2410}
 .big:disabled{background:#8b7365;box-shadow:0 5px 0 #66534a}
@@ -34,7 +34,7 @@ main{min-height:100dvh;padding:calc(10px + env(safe-area-inset-top)) 10px calc(1
 .link{background:none;text-decoration:underline;text-underline-offset:4px;padding:8px 12px}
 .card{background:var(--paper);border-radius:20px;padding:16px;display:grid;gap:12px}
 /* home */
-#home,#lobby{justify-content:center;gap:16px}
+#home,#lobby{justify-content:safe center;gap:16px}
 #home h1{font-size:min(11.5vw,64px);white-space:nowrap;line-height:1.05;margin:0;text-align:center;color:#fff;-webkit-text-stroke:8px var(--red);paint-order:stroke fill}
 #poster{display:grid;justify-items:center}
 #poster div{display:flex}
@@ -49,6 +49,8 @@ fieldset input:focus-visible+span{outline:3px solid var(--red)}
 input[type=text]{font:18px "Noto Sans KR",sans-serif;height:48px;border:2px solid var(--wood);border-radius:12px;padding:0 12px;background:#fff;color:var(--ink);width:100%}
 .row{display:flex;gap:8px;align-items:center}.row>button{flex:none;width:auto}
 p{margin:0}
+/* 낮은 화면에서도 스크롤 없이 들어가게 줄인다 */
+@media(max-height:600px){#home{gap:10px}#poster .m{width:min(17vw,9dvh)}}
 /* lobby */
 .card .alt{background:#f3dca6}
 #code{font-size:58px;line-height:1;text-align:center;color:var(--red)}
@@ -56,7 +58,8 @@ p{margin:0}
 #seats li{display:flex;gap:10px;align-items:center;background:#f7e8c4;border-radius:12px;padding:6px 10px;font-weight:700}
 #seats .m{width:40px;height:40px}
 /* game */
-#game{gap:8px;padding-inline:0}
+/* 아이폰 상단 블러 영역을 피해 내린다. 상태 표시줄이 없는 화면에서는 0 */
+#game{gap:8px;padding-inline:0;padding-top:calc(10px + env(safe-area-inset-top) + var(--lift))}
 #top{display:flex;align-items:center;gap:4px;padding:0 10px}
 #top b{flex:1;font:22px Jua,sans-serif;text-align:center}
 #top button{background:var(--paper);border-radius:12px;padding:0 12px;font-size:15px}
@@ -95,7 +98,7 @@ dialog ul{padding-left:20px;margin:0 0 16px;display:grid;gap:6px}
 #rank li{display:flex;gap:10px;align-items:center;border-radius:12px;padding:8px 12px;background:#f7e8c4}
 #rank li:first-child{background:var(--sun)}
 #rank b{flex:1;overflow:hidden;text-overflow:ellipsis}#rank .num{font-size:22px}
-#toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));translate:-50% 0;background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;z-index:9;width:max-content;max-width:92vw}
+#toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top) + var(--lift));translate:-50% 0;background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;z-index:9;width:max-content;max-width:92vw}
 @keyframes hop{0%,100%{transform:none}50%{transform:translateY(-7%) scale(1.03)}}
 #poster .m use,#hand button:not(:disabled) .m use{animation:hop 1.500s ease-in-out infinite;transform-origin:50% 100%}#hand button:nth-child(even) .m use,#poster .m:nth-child(even) use{animation-delay:-.7s}
 @media(prefers-reduced-motion:reduce){#poster .m use,#hand button:not(:disabled) .m use,.cell.go span,.cell.last .m{animation:none}}
@@ -358,6 +361,9 @@ function leave(){clearTimeout(timer);clearTimeout(joinT);joinT=0;try{lock?.relea
 function home(){leave();if(location.hash)history.replaceState(null,'',location.pathname);$('resume').hidden=true;show('home')}
 function openLobby(){show('lobby');$('enter').hidden=false;$('room').hidden=true}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&net){net.kick();awake()}});
+
+/* 화면 고정: 실제로 넘치는 영역 안에서만 끌기를 허용한다 */
+document.addEventListener('touchmove',e=>{for(let n=e.target;n&&n!==document.body;n=n.parentElement)if(n.scrollHeight>n.clientHeight+1&&/auto|scroll/.test(getComputedStyle(n).overflowY))return;e.preventDefault()},{passive:false});
 
 /* ---------- 버튼 ---------- */
 $('solo').onclick=()=>{leave();mode='solo';begin([{name:'나',cid}])};
